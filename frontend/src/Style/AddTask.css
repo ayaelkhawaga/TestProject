@@ -1,0 +1,95 @@
+.AddTask-container {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #3e5f44;
+  border-radius: 20px;
+  box-shadow: 0px 6px 15px rgba(0,0,0,0.2);
+  text-align: center;
+  border: 1px solid rgba(147, 218, 151, 0.2);
+}
+
+.AddTask-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 50px;
+}
+
+.AddTask-title span {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: normal;
+  margin-top: 5px;
+  color: #93da97;
+}
+
+.AddTask-form {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: center; 
+}
+
+.AddText-input {
+  width: 100%;
+  max-width: 400px; 
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 2px solid rgba(147, 218, 151, 0.3);
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background: rgba(147, 218, 151, 0.1);
+  color: #ffffff;
+}
+
+.AddText-input:focus {
+  border-color: #93da97;
+  box-shadow: 0 0 8px rgba(147, 218, 151, 0.5);
+  background: rgba(147, 218, 151, 0.15);
+}
+
+.AddText-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.AddTask-button {
+  padding: 8px 20px; 
+  font-size: 0.95rem;
+  font-weight: bold;
+  background: #93da97;
+  color: #2c3e50;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+  margin-top: 10px;
+}
+
+.AddTask-button:hover {
+  background: #ffffff;
+  color: #000;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(147, 218, 151, 0.3);
+}
+
+.AddTask-button:active {
+  transform: translateY(0);
+}
+
+.AddTask-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #93da97;
+  font-size: 1rem;
+  margin-top: 10px;
+}
+
+.AddTask-checkbox input {
+  width: 18px;
+  height: 18px;
+  accent-color: #93da97; /* modern browsers */
+  cursor: pointer;
+}

@@ -1,0 +1,569 @@
+/* Ultra-Modern Responsive Navbar */
+.navbar {
+  background: rgba(62, 95, 68, 0.85);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 3rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(147, 218, 151, 0.15);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Scrolled state */
+.navbar.scrolled {
+  background: rgba(62, 95, 68, 0.95);
+  padding: 0.6rem 3rem;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Logo with modern animations */
+.logo {
+  height: 52px;
+  border-radius: 16px;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.logo::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(147, 218, 151, 0.3), transparent);
+  transition: left 0.6s ease;
+}
+
+.logo:hover::before {
+  left: 100%;
+}
+
+.logo:hover {
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 12px 35px rgba(147, 218, 151, 0.2);
+  filter: brightness(1.1);
+}
+
+/* Desktop Navigation - Floating glass effect */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.5rem;
+  background: rgba(147, 218, 151, 0.08);
+  border-radius: 20px;
+  border: 1px solid rgba(147, 218, 151, 0.15);
+  backdrop-filter: blur(15px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.nav-links li {
+  position: relative;
+}
+
+/* Modern link styling with magnetic effect */
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: 0.7rem 1.2rem;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 14px;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+/* Magnetic hover effect */
+.nav-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(147, 218, 151, 0.2), rgba(147, 218, 151, 0.1));
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  border-radius: 14px;
+}
+
+.nav-link:hover::before {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.nav-link:hover {
+  color: #ffffff;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(147, 218, 151, 0.15);
+  text-shadow: 0 2px 8px rgba(147, 218, 151, 0.3);
+}
+
+/* Active state with animated border */
+.nav-link[aria-current="page"] {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(147, 218, 151, 0.25), rgba(147, 218, 151, 0.15));
+  box-shadow: 0 0 0 2px rgba(147, 218, 151, 0.4), 0 4px 15px rgba(147, 218, 151, 0.1);
+  position: relative;
+}
+
+.nav-link[aria-current="page"]::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #93da97, transparent);
+  border-radius: 1px;
+  animation: activeGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes activeGlow {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+/* Modern logout button with gradient */
+.nav-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.7rem 1.4rem;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(220, 53, 69, 0.1));
+  border: 2px solid rgba(239, 68, 68, 0.3);
+  color: rgba(255, 255, 255, 0.9);
+  border-radius: 14px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  overflow: hidden;
+  margin-left: 0.5rem;
+}
+
+.nav-logout-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.3), transparent);
+  transition: left 0.6s ease;
+}
+
+.nav-logout-btn:hover::before {
+  left: 100%;
+}
+
+.nav-logout-btn:hover {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.3), rgba(220, 53, 69, 0.2));
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #ffffff;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(239, 68, 68, 0.2);
+}
+
+/* Animated hamburger menu */
+.menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  background: rgba(147, 218, 151, 0.1);
+  border: 2px solid rgba(147, 218, 151, 0.2);
+  border-radius: 12px;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-toggle:hover {
+  background: rgba(147, 218, 151, 0.2);
+  border-color: rgba(147, 218, 151, 0.4);
+  transform: scale(1.05);
+}
+
+/* Hamburger lines */
+.hamburger-line {
+  width: 20px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 1px;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: absolute;
+}
+
+.hamburger-line:nth-child(1) {
+  top: 12px;
+}
+
+.hamburger-line:nth-child(2) {
+  top: 20px;
+}
+
+.hamburger-line:nth-child(3) {
+  top: 28px;
+}
+
+/* Animated X when menu is open */
+.menu-toggle.open .hamburger-line:nth-child(1) {
+  transform: rotate(45deg);
+  top: 20px;
+}
+
+.menu-toggle.open .hamburger-line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.menu-toggle.open .hamburger-line:nth-child(3) {
+  transform: rotate(-45deg);
+  top: 20px;
+}
+
+/* Enhanced sidebar overlay */
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  z-index: 999;
+  display: flex;
+  justify-content: flex-end;
+  animation: fadeInOverlay 0.3s ease;
+}
+
+@keyframes fadeInOverlay {
+  from { 
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to { 
+    opacity: 1;
+    backdrop-filter: blur(8px);
+  }
+}
+
+/* Modern sliding sidebar */
+.sidebar {
+  position: relative;
+  width: 340px;
+  height: 100vh;
+  background: linear-gradient(180deg, rgba(62, 95, 68, 0.98), rgba(62, 95, 68, 0.95));
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  display: flex;
+  flex-direction: column;
+  padding: 6rem 2rem 3rem;
+  box-shadow: -8px 0 40px rgba(0, 0, 0, 0.2);
+  transform: translateX(100%);
+  animation: slideInSidebar 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+  border-left: 1px solid rgba(147, 218, 151, 0.2);
+  overflow-y: auto;
+}
+
+@keyframes slideInSidebar {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+}
+
+/* Custom scrollbar */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: rgba(147, 218, 151, 0.1);
+  border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(147, 218, 151, 0.6), rgba(147, 218, 151, 0.4));
+  border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(147, 218, 151, 0.8), rgba(147, 218, 151, 0.6));
+}
+
+/* Modern close button */
+.close-btn {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  width: 44px;
+  height: 44px;
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  font-size: 1.5rem;
+}
+
+.close-btn:hover {
+  color: #ffffff;
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.4);
+  transform: rotate(90deg) scale(1.1);
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.2);
+}
+
+/* Sidebar navigation links */
+.sidebar li {
+  margin-bottom: 0.8rem;
+  transform: translateX(30px);
+  opacity: 0;
+  animation: slideInLinks 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+.sidebar li:nth-child(1) { animation-delay: 0.1s; }
+.sidebar li:nth-child(2) { animation-delay: 0.15s; }
+.sidebar li:nth-child(3) { animation-delay: 0.2s; }
+.sidebar li:nth-child(4) { animation-delay: 0.25s; }
+.sidebar li:nth-child(5) { animation-delay: 0.3s; }
+.sidebar li:nth-child(6) { animation-delay: 0.35s; }
+.sidebar li:nth-child(7) { animation-delay: 0.4s; }
+
+@keyframes slideInLinks {
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.sidebar-link {
+  display: block;
+  padding: 1.2rem 1.8rem;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  border-radius: 16px;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  border: 2px solid transparent;
+  letter-spacing: 0.3px;
+  overflow: hidden;
+}
+
+.sidebar-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(147, 218, 151, 0.2), transparent);
+  transition: left 0.6s ease;
+}
+
+.sidebar-link:hover::before {
+  left: 100%;
+}
+
+.sidebar-link:hover {
+  color: #ffffff;
+  background: rgba(147, 218, 151, 0.15);
+  border-color: rgba(147, 218, 151, 0.3);
+  transform: translateX(12px) scale(1.02);
+  box-shadow: 0 6px 25px rgba(147, 218, 151, 0.15);
+  text-shadow: 0 2px 8px rgba(147, 218, 151, 0.3);
+}
+
+/* Modern sidebar logout button */
+.sidebar-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 1.2rem 1.8rem;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(220, 53, 69, 0.1));
+  border: 2px solid rgba(239, 68, 68, 0.3);
+  color: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 1.5rem;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar-logout-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.3), transparent);
+  transition: left 0.6s ease;
+}
+
+.sidebar-logout-btn:hover::before {
+  left: 100%;
+}
+
+.sidebar-logout-btn:hover {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.3), rgba(220, 53, 69, 0.2));
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #ffffff;
+  transform: translateX(12px) scale(1.02);
+  box-shadow: 0 8px 30px rgba(239, 68, 68, 0.25);
+}
+
+.sidebar-logout-btn svg {
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-logout-btn:hover svg {
+  transform: rotate(5deg);
+}
+
+/* Responsive breakpoints */
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 0.8rem 2rem;
+  }
+  
+  .nav-links {
+    gap: 0.3rem;
+    padding: 0.4rem;
+  }
+  
+  .nav-link {
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 1rem 1.5rem;
+  }
+  
+  .nav-links {
+    display: none;
+  }
+  
+  .menu-toggle {
+    display: flex;
+  }
+  
+  .logo {
+    height: 44px;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar {
+    padding: 0.8rem 1rem;
+  }
+  
+  .logo {
+    height: 40px;
+  }
+  
+  .sidebar {
+    width: 300px;
+    padding: 5rem 1.5rem 2rem;
+  }
+  
+  .close-btn {
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 40px;
+    height: 40px;
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 0.7rem 0.8rem;
+  }
+  
+  .logo {
+    height: 36px;
+  }
+  
+  .sidebar {
+    width: 280px;
+    padding: 4.5rem 1.2rem 1.5rem;
+  }
+  
+  .sidebar-link {
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+  }
+  
+  .sidebar-logout-btn {
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+/* Focus states for accessibility */
+.nav-link:focus,
+.nav-logout-btn:focus,
+.sidebar-link:focus,
+.sidebar-logout-btn:focus,
+.close-btn:focus,
+.menu-toggle:focus {
+  outline: 3px solid rgba(147, 218, 151, 0.6);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px rgba(147, 218, 151, 0.1);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .nav-link::before,
+  .nav-logout-btn::before,
+  .sidebar-link::before,
+  .sidebar-logout-btn::before {
+    display: none;
+  }
+}
